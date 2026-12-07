@@ -1,0 +1,34 @@
+photo_id,source_filename,excitation,sample_number,nominal_concentration_mM,mapping_basis,roi_x_start_px,roi_x_end_px,roi_y_start_px,roi_y_end_px,roi_half_height_px,green_reference_median_first_3_bins,max_green_near_clipping_fraction,exif_available
+18,00000018-PHOTO-2026-12-02-12-44-26.jpg,white,1,0.1,explicit message number,430,1325,460,470,25,245.0,0.0,False
+19,00000019-PHOTO-2026-12-02-12-45-57.jpg,white,2,0.05,explicit message number,390,1285,450,455,25,247.0,0.14260249554367202,False
+20,00000020-PHOTO-2026-12-02-12-46-02.jpg,white,3,0.025,explicit message number,390,1250,435,430,25,252.0,1.0,False
+21,00000021-PHOTO-2026-12-02-12-47-44.jpg,white,4,0.01,explicit message number,425,1290,480,490,25,220.0,0.0,False
+22,00000022-PHOTO-2026-12-02-12-47-48.jpg,white,5,0.005,explicit message number,325,1265,390,405,25,216.0,0.0,False
+23,00000023-PHOTO-2026-12-02-12-47-55.jpg,white,6,0.0025,explicit message number,440,1300,490,500,25,230.0,0.0,False
+24,00000024-PHOTO-2026-12-02-12-50-35.jpg,white,7,0.001,explicit message number,425,1250,475,495,25,180.0,0.0,False
+25,00000025-PHOTO-2026-12-02-12-50-41.jpg,white,8,0.0008,explicit message number,465,1260,470,480,25,184.0,0.0,False
+26,00000026-PHOTO-2026-12-02-12-50-48.jpg,white,9,0.0005,explicit message number,480,1350,470,470,25,164.0,0.0,False
+27,00000027-PHOTO-2026-12-02-13-06-50.jpg,blue,1,0.1,explicit message number,430,1425,370,375,25,252.0,1.0,False
+28,00000028-PHOTO-2026-12-02-13-06-57.jpg,blue,2,0.05,explicit message number,475,1415,380,390,25,255.0,1.0,False
+29,00000029-PHOTO-2026-12-02-13-07-05.jpg,blue,3,0.025,explicit message number,440,1410,380,385,25,255.0,1.0,False
+30,00000030-PHOTO-2026-12-02-13-07-13.jpg,blue,4,0.01,explicit message number,370,1365,435,435,25,255.0,1.0,False
+31,00000031-PHOTO-2026-12-02-13-07-23.jpg,blue,5,0.005,explicit message number,390,1320,480,475,25,254.0,0.9982949701619779,False
+32,00000032-PHOTO-2026-12-02-13-07-44.jpg,blue,6,0.0025,explicit message number,410,1350,275,280,25,251.0,0.8499573742540495,False
+33,00000033-PHOTO-2026-12-02-13-07-52.jpg,blue,7,0.001,explicit message number,415,1260,345,345,25,228.0,0.0,False
+34,00000034-PHOTO-2026-12-02-13-07-58.jpg,blue,8,0.0008,explicit message number,430,1330,300,300,25,234.0,0.0,False
+35,00000035-PHOTO-2026-12-02-13-08-03.jpg,blue,9,0.0005,explicit message number,425,1295,405,410,25,225.0,0.00089126559714795,False
+36,00000036-PHOTO-2026-12-02-13-08-07.jpg,blue,10,0.0001,explicit message number,425,1335,375,380,25,138.0,0.0,False
+37,00000037-PHOTO-2026-12-02-13-22-53.jpg,unidentified,2,,message number only; excitation and sample set not confirmed,605,1390,455,460,25,250.0,0.9872549019607844,False
+38,00000038-PHOTO-2026-12-02-13-23-03.jpg,unidentified,3,,message number only; excitation and sample set not confirmed,560,1235,385,390,25,255.0,1.0,False
+39,00000039-PHOTO-2026-12-02-13-23-08.jpg,unidentified,4,,message number only; excitation and sample set not confirmed,565,1180,485,490,25,245.0,0.18562091503267975,False
+40,00000040-PHOTO-2026-12-02-13-23-14.jpg,unidentified,5,,message number only; excitation and sample set not confirmed,525,1210,460,465,25,251.0,0.7993079584775087,False
+43,00000043-PHOTO-2026-12-02-13-31-41.jpg,green,1,0.1,"inferred from attachment order and ""in order"" message",560,1205,535,540,25,253.0,0.9828431372549019,False
+44,00000044-PHOTO-2026-12-02-13-31-42.jpg,green,2,0.05,"inferred from attachment order and ""in order"" message",520,1195,430,430,25,253.0,0.9919261822376009,False
+45,00000045-PHOTO-2026-12-02-13-31-42.jpg,green,3,0.025,"inferred from attachment order and ""in order"" message",540,1230,465,480,25,254.0,0.9492502883506344,False
+46,00000046-PHOTO-2026-12-02-13-31-43.jpg,green,4,0.01,"inferred from attachment order and ""in order"" message",560,1240,455,465,25,234.0,0.0011534025374855825,False
+47,00000047-PHOTO-2026-12-02-13-31-43.jpg,green,5,0.005,"inferred from attachment order and ""in order"" message",550,1290,455,470,25,224.0,0.0,False
+48,00000048-PHOTO-2026-12-02-13-31-43.jpg,green,6,0.0025,"inferred from attachment order and ""in order"" message",540,1260,445,450,25,195.0,0.0,False
+49,00000049-PHOTO-2026-12-02-13-31-43.jpg,green,7,0.001,"inferred from attachment order and ""in order"" message",550,1340,470,480,25,171.0,0.0,False
+50,00000050-PHOTO-2026-12-02-13-31-44.jpg,green,8,0.0008,"inferred from attachment order and ""in order"" message",560,1320,465,475,25,172.0,0.0,False
+51,00000051-PHOTO-2026-12-02-13-31-44.jpg,green,9,0.0005,"inferred from attachment order and ""in order"" message",640,1335,545,550,25,146.0,0.0,False
+52,00000052-PHOTO-2026-12-02-13-31-44.jpg,green,10,0.0001,"inferred from attachment order and ""in order"" message",700,1400,450,460,25,109.0,0.0,False

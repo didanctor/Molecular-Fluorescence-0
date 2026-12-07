@@ -1,0 +1,5 @@
+33 original WhatsApp beam photographs and 33 corresponding fit/residual plots.
+Ordered green (10), blue (10), white (9), then candidate blue repeats (4).
+Photos 37–40 were previously unassigned. They are grouped as candidate blue repeats based on the user’s suggestion, not verified; original results and mapping are unchanged. No images were replaced.
+The original JPEG files are copied without alteration; the previous fit plots and numerical data are preserved.
+See analysis/all_photos.pdf for the combined previous plots.
