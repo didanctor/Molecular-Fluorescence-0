@@ -14,7 +14,11 @@ The notebook implements the data-processing, fitting, and plotting pipeline for 
 - **Cell 3 — Emission Peak Wavelength ($\lambda_{\max}$):** Identifies the emission peak wavelength for each spectrum using `find_peaks` and generates three scatter plots of $\lambda_{\max}$ versus concentration $c$ with linear interpolation.
 - **Cell 4 — Low-Concentration Linear Fits:** Performs linear fits of $F$ versus $c$ over the five lowest concentrations for each solute, outputting a fit plot, three corresponding residual plots, and fit parameters/metrics.
 
-Part B — Spatial Fluorescence Attenuation
+
+### Part C — Excitation-Intensity Dependence
+- **Cell 5 — LED Spectra and Integrated Excitation Intensity ($I_0$):** Plots measured LED excitation spectra across knob settings $n$ (raw data and smoothed curves) and a scatter plot of total integrated intensity $I_0$ versus $n$ (analogous to Cell 1).
+- **Cell 6 — Fluorescence Spectra and Linear Fit ($F$ vs. $I_0$):** Plots fluorescence emission spectra across knob settings $n$, together with a linear fit plot of $F$ versus $I_0$, a corresponding residual plot, and fit parameters/metrics.
+## Spatial Fluorescence Attenuation
 
 The spatial analysis uses 33 beam photographs to investigate fluorescence attenuation along the excitation beam.
 
@@ -26,8 +30,4 @@ The photographs and corresponding fit plots are organized into four directories:
 - **04_candidate_blue_repeats_unverified/** — Photographs with unverified excitation or concentration assignments.
 Each directory contains the original photographs, individual fit plots, and a combined PDF report.
 The analysis extracts background-corrected green-channel intensity profiles, excludes saturated regions, and compares exponential and entrance-corrected exponential models using residuals, R², and AICc.
-
-### Part C — Excitation-Intensity Dependence
-- **Cell 5 — LED Spectra and Integrated Excitation Intensity ($I_0$):** Plots measured LED excitation spectra across knob settings $n$ (raw data and smoothed curves) and a scatter plot of total integrated intensity $I_0$ versus $n$ (analogous to Cell 1).
-- **Cell 6 — Fluorescence Spectra and Linear Fit ($F$ vs. $I_0$):** Plots fluorescence emission spectra across knob settings $n$, together with a linear fit plot of $F$ versus $I_0$, a corresponding residual plot, and fit parameters/metrics.
 
