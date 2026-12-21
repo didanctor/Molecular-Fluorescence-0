@@ -1,8 +1,13 @@
 # Molecular Fluorescence: Beer-Lambert law, Spatial Attenuation, and Excitation Dependence
 This repository contains the experimental data, analysis code, and LaTeX manuscript for a molecular fluorescence experiment conducted at Tel Aviv University. The experiment studies the fluorescence of fluorescein, rhodamine 6G, and rhodamine B as a function of concentration, position along the excitation beam, and excitation intensity. The analysis includes spectral integration, linear and nonlinear fitting, uncertainty propagation, and spatial image processing. The code produces fluorescence spectra, fitted curves, residual plots, fit parameters, and statistical measures used in the analysis.
-`main.tex` | Typesets the manuscript in REVTeX 4.2 format.| | `main.pdf` after compilation in Overleaf.
-`README.md` | Describes the repository and its files.| | This project guide. 
-`README.txt` | Contains the earlier revision notes.| | Plain-text notes on changes and missing files. |
+`main.tex` | Typesets the manuscript in REVTeX 4.2 format.|Figures and bibliography.| compiled manuscript (main.pdf) after compilation in Overleaf.
+`README.md` | Describes the repository and its files.| ---- | This project guide. 
+ֿ`Liel_Idan.zipֿ`| Experimental spectral data for Parts A and C|—|Raw spectral measurements.
+`FluorescenceLab (2).ipynb`|Main analysis notebook for Parts A and C|`Liel_Idan.zip`|Spectra, fitted curves, residuals, and statistical metrics.
+|`FluorescenceLab.ipynb`|Earlier version of the analysis notebook|Spectral data.|Preliminary analysis results|
+`fluorescencelab (1).py`|Python export of the fluorescence analysis|Spectral data|Analysis results and plots.
+`START_HERE.txt`| Notes on spatial data organization and photograph assignments|—|Data organization guide.
+`review.py`|Preliminary spatial-profile analysis and model comparison|Beam photographs|Example profiles and fit results.
 
 ## Notebook Structure (`FluorescenceLab (2).ipynb`)
 
