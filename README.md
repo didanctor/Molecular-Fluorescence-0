@@ -31,3 +31,43 @@ The photographs and corresponding fit plots are organized into four directories:
 Each directory contains the original photographs, individual fit plots, and a combined PDF report.
 The analysis extracts background-corrected green-channel intensity profiles, excludes saturated regions, and compares exponential and entrance-corrected exponential models using residuals, R², and AICc.
 
+The analysis extracts background-corrected green-channel intensity profiles, applies an approximate inverse sRGB correction, and excludes intervals with excessive pixel saturation. We compare three spatial models: a simple exponential decay, a logistic entrance-corrected exponential, and an exponentially modified Gaussian (EMG). We compare models using residuals, $R^2$, and the corrected Akaike information criterion (AICc).
+Reproducing the Analysis
+
+Requirements
+
+Python 3
+
+NumPy
+
+Pandas
+
+SciPy
+
+Matplotlib
+
+Pillow
+
+Jupyter Notebook or Google Colab
+
+Install the required packages: 
+pip install numpy pandas scipy matplotlib pillow jupyter
+Parts A and C
+
+Open FluorescenceLab (2).ipynb, place Liel_Idan.zip in the expected input directory, adjust the file paths if necessary, and execute the notebook cells in order.
+
+Part B
+
+The extracted spatial profiles and initial fitting results are provided in the analysis/ directory.
+
+To reproduce the extended three-model analysis and generate the corresponding manuscript figures, run the following commands from the repository root:
+
+python analysis/partb_analysis.py
+python analysis/partb_figures.py
+
+To repeat the initial image-processing stage, provide analysis/run.py with a ZIP archive containing the original beam photographs:
+
+python analysis/run.py beam_photos.zip --workers 4
+##Experimental and Analysis Limitations
+The generated CSV files and figures can then be used to reproduce the extended spatial analysis.
+The spectral measurements are normalized by exposure time, assuming a linear detector response. The uncertainty estimates are approximate and rely on spectral background fluctuations rather than repeated measurements. The spatial attenuation coefficients are reported in inverse pixels because the spatial scale and camera response were not independently calibrated. Photographs with unverified experimental assignments are retained separately and are not treated as confirmed concentration measurements.
