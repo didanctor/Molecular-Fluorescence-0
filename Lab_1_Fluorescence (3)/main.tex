@@ -1,0 +1,390 @@
+\documentclass[aps,prl,reprint,superscriptaddress,longbibliography,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage{textcomp}
+\usepackage{float}
+\begin{document}
+\title{Molecular Fluorescence: Beer-Lambert law, Spatial Attenuation, and Excitation Dependence}
+\author{Liel Rosenberg}\thanks{These authors contributed equally to this work.}
+\affiliation{Department of Physics and Astronomy, Tel Aviv University, Tel Aviv, Israel}
+\author{Idan Sosnovsky}\thanks{These authors contributed equally to this work.}
+\affiliation{Department of Physics and Astronomy, Tel Aviv University, Tel Aviv, Israel}
+\author{Sara P. Gandelman}
+\email{sarag@mail.tau.ac.il}
+\affiliation{Department of Physics and Astronomy, Tel Aviv University, Tel Aviv, Israel}
+\date{December 2026}
+\begin{abstract}
+Fluorescence spectroscopy lets us study how light interacts with molecules in solution. We investigated the fluorescence of fluorescein, rhodamine 6G, and rhodamine B at concentrations ranging from 0.0001 to 0.1 mM. At higher concentrations, fluorescein's fluorescence intensity plateaued, while the intensities of both rhodamine dyes decreased. The large reduced chi-squared values imply problems with the models or in the estimated experimental uncertainties. Analysis of 33 photographs showed that the logistic entrance-corrected model was preferred over a simple exponential decay in 22 of 30 comparable images according to AICc. Finally, rhodamine 6G fluorescence at a fixed concentration showed a linear dependence on the measured relative excitation intensity ($p=0.15$). \end{abstract}
+\maketitle
+\section{Introduction}
+Fluorescence occurs when a molecule absorbs light and subsequently releases part of that energy as a photon. Its sensitivity to molecular structure and environmental conditions makes it useful for spectroscopy, molecular sensing, and biological imaging~\cite{lakowicz,valeur,grimm}.
+The Beer--Lambert law describes light attenuation through an absorbing medium~\cite{swinehart}. Fluorescence intensity generally scales with concentration in dilute solutions; attenuation of the excitation light and reabsorption of emitted photons can reduce the detected signal and shift the emission spectrum at higher concentrations~\cite{kubista,kasparek, weitner}.
+
+
+\section{Background Theory}
+Fluorescence is the emission of photons when an electronically excited molecule relaxes back to a lower electronic energy state (typically the lowest singlet excited state, $\text{S}_1$, to the ground state, $\text{S}_0$) without a change in spin multiplicity. After absorbing a photon of sufficient energy, the fluorophore is promoted to a higher vibrational level of an excited singlet state. It rapidly undergoes vibrational relaxation and internal conversion to the lowest vibrational level of $\text{S}_1$. From there, radiative decay (fluorescence) competes with non-radiative routes such as internal conversion, intersystem crossing, and collisional or self-quenching. Fig.~\ref{fig:jablonski} illustrates these transitions.
+
+The Franck--Condon approximation treats the nuclear coordinates as fixed during an electronic transition. Subsequent vibrational relaxation and energy reorganization help explain why the absorption and fluorescence bands are usually separated~\cite{lakowicz,valeur}.
+
+Because non-radiative processes compete with fluorescence to depopulate the excited state, the overall decay rate constant is $k = k_F + \sum k_i$ (where $k_F$ is the radiative fluorescence rate constant and $k_i$ are competing non-radiative rate constants), giving an excited-state lifetime $\tau = 1/k$. The fraction of excited molecules that relax via fluorescence is the quantum yield (or fluorescence efficiency), $\Phi_F$:\[\Phi_F = \frac{k_F}{k_F + \sum k_i} = \frac{\tau}{\tau_F}\]where $\tau_F = 1/k_F$ is the radiative lifetime. Because some energy is lost pre-emission, fluorescence typically occurs at lower energy (longer wavelength) than absorption—a difference known as the Stokes shift—and $\Phi_F$ is still sensitive to quenching and the fluorophore's local environment.
+Here the quantum yield is a photon-number ratio, $\Phi_F=N_{\rm emitted}/N_{\rm absorbed}$. The relations between lifetime and yield assume a single emitting population with constant first-order decay rates. Both the yield and the spectrum can depend on the solvent and molecular form; fluorescein is particularly sensitive to pH~\cite{magde,sjoback,brouwer}. A concentration-dependent shift of an emission maximum should not be confused with the Stokes shift between the absorption and emission bands.
+
+For a given emission wavelength (or integrated/peak emission), the detected fluorescence intensity $F$ scales with the absorbed excitation power $I_A$, the quantum yield $\Phi_F$, and an instrumental collection factor $Z$ representing the fraction of emitted light collected and detected by the spectrometer:\[F = Z \, I_A \, \Phi_F\]
+Here $Z$ is an effective proportionality factor, not simply a geometric collection fraction. If $I_A$ is absorbed optical power, a monochromatic excitation/emission pair satisfies $P_F=\Phi_F I_A\lambda_{\rm ex}/\lambda_{\rm em}$ before collection losses. The recorded spectral signal also depends on the detector's wavelength response~\cite {valeur,brouwer}.
+
+When monochromatic light of incident intensity $I_0$ passes through a homogeneous sample of molar concentration $c$ and optical path length $l$, the transmitted intensity $I_t$ decreases exponentially according to the Beer–Lambert law:\[I_t = I_0 \, 10^{-\varepsilon l c}\]where $\varepsilon$ is the molar absorption coefficient at the excitation wavelength. Absorbance ($A$) is defined as:\[A = \log_{10}\left(\frac{I_0}{I_t}\right) = \varepsilon l c\]The total absorbed light intensity ($I_A$) is the difference between incident and transmitted light:\[I_A = I_0 - I_t = I_0 \left(1 - 10^{-A}\right) = I_0 \left(1 - 10^{-\varepsilon l c}\right)\]Substituting $I_A$ into the fluorescence expression gives:
+\begin{equation}
+    F = Z \, \Phi_F \, I_0 \left(1 - 10^{-\varepsilon l c}\right)
+    \label{eq:for_all_c}
+\end{equation}
+For optically dilute samples where absorbance is small ($A = \varepsilon l c \ll 1$, typically $A \lesssim 0.05\text{–}0.1$), a first-order Taylor expansion of $10^{-x} = e^{-x \ln 10}$ yields a linear dependence on both concentration $c$ and excitation intensity $I_0$ (at fixed $\Phi_F$ and instrument settings):
+\begin{equation}
+    F \approx 2.303 \, Z \, \Phi_F \, I_0 \, \varepsilon l c
+    \label{eq:for_low_c}
+\end{equation}
+Thus, at low concentrations and fixed $I_0$, plotting peak or integrated fluorescence intensity against $c$ produces a linear regime; at fixed $c$ and low $I_0$, plotting intensity against $I_0$ also yields a linear relation passing near the origin.
+
+For a homogeneous, nonscattering solution, the differential form of the absorption law is~\cite{swinehart,valeur}
+\begin{equation}
+\frac{dI}{dx}=-\mu I,\qquad \mu=\ln(10)\varepsilon c.
+\label{eq:absorption_added}
+\end{equation}
+With $x$ and $l$ in cm and $c$ in mM, $\mu$ has units cm$^{-1}$ and $\varepsilon$ has units mM$^{-1}$cm$^{-1}$. The dilute approximation requires $\ln(10)\varepsilon lc\ll1$; for example, at $A=0.1$ it overestimates the exact absorbed fraction by about 12\%. For a broadband source, the absorbed photon flux is integrated over the source spectrum, so a single fitted absorption parameter is effective rather than strictly monochromatic.
+
+At higher fluorophore concentrations—especially for dyes with a relatively small Stokes shift such as fluorescein—linearity breaks down due to the inner filter effect (IFE) and self-quenching or aggregation. In the inner filter effect, strong absorption attenuates the excitation beam before it reaches the probed volume (primary IFE) and/or re-absorbs emitted photons before they exit the cuvette (secondary IFE, often accompanied by a subtle red-shift of the apparent emission peak). At the same time, higher concentrations increase intermolecular encounters and dimer or aggregate formation, introducing non-radiative pathways that lower the effective quantum yield and can cause the fluorescence intensity to plateau or decrease.
+
+These effects must be distinguished from a genuine failure of the Beer--Lambert absorption law: decreasing detected fluorescence does not by itself imply nonexponential transmission~\cite{kubista,kasparek,weitner}. For the integrated concentration data, we compare \begin{align}
+S_1(c)&=a(1-e^{-bc})+d,
+\label{eq:s_1}
+\end{align}
+\begin{align}
+S_2(c)&=a(1-e^{-bc})e^{-qc}+d
+\label{eq:s_2}  
+\end{align}
+where $a$ is a signal scale, $d$ an offset, and $b$ and $q$ have units mM$^{-1}$. The extra attenuation parameter $q$ is phenomenological; it cannot alone identify quenching or reabsorption. For purely dynamic quenching, the Stern--Volmer relation is $\Phi_{F,0}/\Phi_F=1+k_q\tau_0[Q]$, where $k_q$ is the bimolecular quenching constant, $\tau_0$ the unquenched lifetime and $[Q]$ the quencher concentration~\cite{lakowicz}.
+\subsection{Spatial fluorescence}
+A local contribution to the detected emission in a simplified side-view geometry is\begin{equation} f_\lambda(x,y)\propto K_\lambda\Phi_F\mu_{\rm ex}I_0  e^{-\mu_{\rm ex}x-\mu_{\rm em}(\lambda)y},\label{eq:ife_added}\end{equation}
+where $x$ is the excitation path, $y$ the emission path toward the detector, and $K_\lambda$ includes the emission spectrum and collection response. The coefficients $\mu_{\rm ex}$ and $\mu_{\rm em}(\lambda)$ follow Eq.~\eqref{eq:absorption_added} at their respective wavelengths. Re-emission after reabsorption is neglected. For a constant transverse path and collection efficiency, the fluorescence decays exponentially with $x$. We compare this prediction with an empirical entrance correction:\begin{align}f_1(x)&=a_s e^{-\mu x}+B_s,\\f_2(x)&=\frac{a_s e^{-\mu x}}{1+e^{-(x-x_0)/w}}+B_s.\label{eq:spatial_added}\end{align} Here $a_s$ is a signal scale, $B_s$ is a constant background, $\mu$ is the apparent attenuation coefficient, $x_0$ is the entrance midpoint, and $w$ is the entrance transition width. We also fit the exponentially modified Gaussian (EMG) profile derived in Appendix~\ref{app:additional_results}. 
+At high excitation intensities ($I_0$), departures from linearity can arise from excited-state saturation or photobleaching. Excited-state saturation occurs when excitation rates approach de-excitation rates so that ground-state depletion becomes non-negligible, while photobleaching involves irreversible photochemical degradation of the fluorophore during illumination.
+
+In an effective two-population model with no stimulated emission or photobleaching, the excited population $N_1$ satisfies \[ \frac{dN_1}{dt}=W(N-N_1)-\frac{N_1}{\tau},\]where $N$ is the total molecular population and $W$ is the excitation rate per ground-state molecule. For monochromatic illumination, $W=\sigma_{\rm abs}I_0$, where $I_0$ in this rate equation denotes the incident photon flux density (photons cm$^{-2}$s$^{-1}$), rather than the measured relative excitation signal and $\sigma_{\rm abs}$ the absorption cross section. At steady state,
+\[ N_1=\frac{NW\tau}{1+W\tau}.\]
+The fluorescence photon rate is $k_FN_1$; hence, it is proportional to $I_0$ for weak excitation ($W\tau\ll1$)~\cite{lakowicz,valeur}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]
+{Jablonski_compact.pdf}
+\caption{Jablonski diagram illustrating radiative
+and nonradiative transitions between molecular
+electronic states.}
+\label{fig:jablonski}
+\end{figure}
+
+In this work, we investigate fluorescein, rhodamine 6G (R6G), and rhodamine B (RhB) in aqueous solutions. We examine how concentration, excitation wavelength, and nominal illumination setting affect the emission spectra and spatial fluorescence profiles. We aim to compare the measured behavior with theoretical predictions and identify the limitations of the simple fluorescence model.
+
+\section {Experimental Setup and Data Analysis}
+
+The experimental work was divided into three parts. The first part examines the Beer–Lambert law over different dye concentrations, identifying the linear regime at low concentrations and the onset of nonlinear deviations (such as inner-filter effects and self-quenching) at higher concentrations. The second part investigates spatial fluorescence attenuation along the excitation beam in a fluorescein solution. The third part tests the linearity of fluorescence emission intensity with incident excitation intensity ($I_0$) at a fixed concentration.
+
+\subsection{Part A}
+
+The experimental setup included blue and green LED excitation sources, a sample holder for a small cuvette containing the dye solution, and a Thorlabs CCS100 spectrometer to measure emission intensity as a function of wavelength. To investigate the concentration dependence of fluorescence emission and probe the Beer–Lambert regime, we recorded emission spectra at ten concentrations for fluorescein, rhodamine 6G, and rhodamine B. The experimental arrangement is shown
+in Fig.~\ref{fig:part_a_system}.
+
+\begin{figure} [H]
+\centering
+\includegraphics[width=0.75\linewidth]{partasystem.jpg}
+\caption {Photograph of the experimental arrangement used in part A}
+\label{fig:part_a_system}
+\end{figure}
+
+We selected the excitation sources based on each fluorophore's absorption (excitation) band relative to its emission peak, balancing excitation efficiency with spectral separation from the detected fluorescence signal. We used the blue LED for fluorescein because its excitation maximum lies in the blue-green region (~490 nm) and its emission is centered around ~515–520 nm, allowing effective excitation while maintaining better spectral separation from the emission peak than a green LED would. Conversely, we chose a green LED for rhodamine 6G and rhodamine B because their excitation bands are shifted to longer wavelengths, resulting in substantially stronger absorption and higher fluorescence signal than excitation with the blue LED. All measurements were performed with the room lights off. The LED intensity was kept fixed.
+
+For each dye and concentration, we acquired emission spectra with exposure times adjusted for each concentration series and normalized each recorded spectrum by its exposure time to obtain count rates (arbitrary units per unit time). We then computed the integrated fluorescence intensity $F$ under each spectrum over the emission range using the trapezoidal rule. The integration windows were 480--620 nm for fluorescein, 500--660 nm for R6G, and 545--700 nm for RhB. For visualization, the spectra were smoothed using a 25-point median filter followed by a 301-point Savitzky--Golay filter.
+
+To estimate intensity uncertainties without a manufacturer-specified per-point noise error, we evaluated both the sample standard deviation $\sigma_I$ and the mean $\mu_{\text{base}}$ of the exposure-normalized intensity over the $350\text{–}450\text{ nm}$ wavelength window, where the signal remained flat and was dominated by background noise across all measurements. Specifically, $\mu_{\text{base}}$ was included as a baseline-offset uncertainty component and combined in quadrature with the random readout fluctuation $\sigma_I$ to yield a total per-point intensity uncertainty, $\sigma_{\text{tot}} = \sqrt{\sigma_I^2 + \mu_{\text{base}}^2}$, prior to propagation of error into the integral. Assuming wavelength uncertainty is negligible compared to intensity uncertainty, the propagated uncertainty $\sigma_F$ in the integrated fluorescence $F$ was calculated from $\sigma_{\text{tot}}$ as $\sigma_F = \sqrt{\sum_i \left(\Delta\lambda_i \, \sigma_{\text{tot}}\right)^2}$.\cite{taylor}
+This spectral uncertainty estimate is approximate, as it neglects possible correlations between spectral intensity measurements and treats the baseline offset as an independent contribution at each wavelength. Additionally, because manufacturer specifications for the preparation tools were unavailable, we estimated the uncertainty in the sample concentrations as $3\%$.
+
+Finally, for each fluorophore, we performed a linear fit of $F$ versus $c$ in the low-concentration linear regime according to Eq. ~\eqref{eq:for_low_c}, as well as full-range fits according to Eqs.~\eqref{eq:s_1} and~\eqref{eq:s_2}. Both fits used orthogonal distance regression (ODR) to account for uncertainties in concentration and integrated fluorescence.
+\subsection{Part B}
+
+In the second part of the experiment, we investigated fluorescence attenuation along the excitation beam. We replaced the small cuvette used in Part A with a rectangular container filled with the fluorescent solution, with an estimated length of 8 cm and a depth of 2.5 cm.
+
+The LED was positioned at one end of the container, allowing the excitation beam to propagate along its longitudinal axis. A camera photographed the fluorescence from the side, approximately perpendicular to the beam propagation direction. We took measurements at different concentrations using blue, green, and white LED excitation.
+To reduce ambient light and reflections, we placed a dark background behind the container. We processed the resulting photographs in Python to extract the spatial fluorescence profiles.
+
+Fig.~\ref{fig:spatial_setup_new} shows the arrangement. The main components were the LED source, a rectangular container holding the aqueous fluorescein solution, a smartphone camera (Galaxy A36), and a dark backing. The LED illuminated one end of the container, while the phone recorded the emitted light from the side. We defined $x$ along the beam and $y$ toward the camera, following the geometry introduced in Eq.~\eqref{eq:ife_added}. Figure~\ref{fig:photos_new} shows two examples of the recorded beam at different concentrations. The regions marked in the schematic illustrate the image-processing procedure; we selected the actual regions in the side-view photographs. We analyzed signal variation within each photograph rather than comparing absolute brightness. In each image, we selected a region of interest along the excitation beam and divided it into 40 equal spatial intervals. We used the green channel to estimate the fluorescence signal. We subtracted the mean intensity of two adjacent background regions from the mean intensity of the corresponding beam region. 
+The spatial fluorescence signal in each interval was defined as \begin{equation} S_i = \overline{G}_{i,\mathrm{beam}} - \overline{G}_{i,\mathrm{bg}}, \label{eq:spatial_signal} \end{equation} where $\overline{G}_{i,\mathrm{beam}}$ and $\overline{G}_{i,\mathrm{bg}}$ are the mean green-channel values of the beam and background regions, respectively, following an approximate inverse-sRGB correction.
+We excluded intervals in which more than 5\% of pixels in either region had original 8-bit channel values of 250 or higher. We evaluated goodness of fit using $R^2$, residuals, and the corrected Akaike information criterion (AICc), accounting for the entrance-corrected model's additional parameters.
+
+We fitted the resulting spatial profiles to the exponential and entrance-corrected models described in Eq.~\eqref{eq:spatial_added}. Because we did not independently verify the spatial calibration and camera response, we expressed the extracted attenuation coefficients in pixel$^{-1}$ and treated them as apparent attenuation coefficients.
+We fitted the exponential, logistic, and EMG profiles using unweighted multistart nonlinear least squares. We retained attenuation coefficients only for converged fits with a Jacobian condition number below $10^6$, parameters sufficiently far from the imposed bounds, and a finite conditional standard error smaller than the fitted attenuation coefficient. For independent Gaussian residuals with a common unknown variance, we used
+\begin{equation}
+\mathrm{AICc} =
+N\ln\left(\frac{\mathrm{RSS}}{N}\right)
++2K
++\frac{2K(K+1)}{N-K-1},
+\end{equation}
+where $N$ is the number of retained intervals,
+$\mathrm{RSS}$ is the residual sum of squares, and $K$ is the number of fitted model parameters plus one for the unknown residual variance.
+We used $|\Delta\mathrm{AICc}|\leq2$ as a descriptive threshold for no clear model preference. Spatial correlations may limit the interpretation of AICc.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{Partbsystem_scheme.png}
+\caption{Schematic top view of the spatial fluorescence arrangement. Dimensions and component positions are approximate and were not independently surveyed.}
+\label{fig:spatial_setup_new}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.49\columnwidth]{figures/spatial_high.jpg}\hfill
+\includegraphics[width=.49\columnwidth]{figures/spatial_low.jpg}
+\caption{Original side-view photographs under blue excitation at nominally 0.1 mM (left) and 0.001 mM (right). Camera exposures are not calibrated, so absolute brightness across photographs is not compared.}
+\label{fig:photos_new}
+\end{figure}
+
+\subsection{Part C}
+To investigate how fluorescence intensity depends on excitation intensity at fixed concentration, we recorded emission spectra of a $0.025\text{ mM}$ rhodamine 6G solution under green LED excitation, with output power controlled by a knob setting $n$. The fluorescence spectra were recorded across seven knob settings ($n \in \{2, 3, 3.5, 4, 4.5, 5, 6\}$).
+
+\begin{figure} [H]
+\centering
+\includegraphics[width=0.5\linewidth]{knob..jpg}
+\caption{Control knob used to adjust LED excitation output, labeled with the corresponding settings $n$.}
+\label{fig:knob}
+\end{figure}
+
+Inspection of the measurements indicated that the total fluorescence intensity is non-linear in $n$, motivating direct measurement of the LED spectrum alongside the fluorescence spectrum. Accordingly, we recorded corresponding scattered LED spectra at the seven knob settings.
+
+The setup matched the concentration series, adding a small angled mirror and an additional diffuse reflector (a cardboard box, in the absence of a second small mirror) to measure relative excitation intensity. Because the reflected signal was highly sensitive to alignment, we positioned the mirror and cardboard diffuser once (with the cuvette removed) and kept them fixed throughout all excitation-intensity measurements to redirect a small, proportional fraction of the LED light into the detector, as shown in Fig. ~\ref{fig:part_c_system}.
+We controlled the LED driver using a Thorlabs LEDD1B controller (Fig.~\ref{fig:knob}).
+
+Assuming the optical geometry and spectral response remained unchanged between measurements, we used the integrated scattered LED signal as a relative measure of excitation intensity rather than an absolute measurement of optical power.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{partcsystema.jpg}
+\centering
+\includegraphics[width=0.75\linewidth]{partcsystemb.jpg}
+\caption{(a) Photograph of the experimental arrangement used in the excitation-intensity series. (b) Schematic optical layout illustrating the indirect LED beam path: light emitted from the green LED partially strikes the angled mirror, reflects toward the diffuse reflector (cardboard), and is partially scattered into the detector. We adjusted the mirror and diffuser slightly until we observed a weak but discernible peak on the spectrometer.}
+\label{fig:part_c_system}
+\end{figure}
+
+All spectra were normalized by exposure time and integrated via the trapezoidal rule over the designated spectral windows for fluorescence ($F$, $480\text{–}700\text{ nm}$) and LED excitation ($I_0$, $400\text{–}600\text{ nm}$), with intensity noise $\sigma_I$ estimated from the standard deviation over the $350\text{–}450\text{ nm}$ baseline window. Knob reading uncertainties $\sigma_n$ were estimated as $0.05$ at marked tick positions (integer settings) and $0.1$ at half-integer settings. Estimating $\frac{dI_0}{dn}$ numerically from the measured $I_0(n)$ data and scaling the knob contribution by $\sqrt{2}$ for independent settings between the fluorescence and LED measurements yielded the total uncertainty:\[\sigma_{I_0,\text{total}} = \sqrt{\sigma_{I_0,\text{int}}^2 + 2\left(\frac{dI_0}{dn}\,\sigma_n\right)^2}\]Finally, $F$ was plotted against $I_0$ and fitted linearly via Orthogonal Distance Regression (ODR) to account for uncertainties in both axes.
+All data processing and analysis scripts used in this work are publicly available at 
+\url{https://github.com/didanctor/Molecular-Fluorescence-0}.
+
+\section{Results}
+
+\subsection{Part A}
+We obtained emission spectra and integrated fluorescence intensities $F$ as a function of concentration $c$ ($0.0001\text{–}0.1\text{ mM}$) for fluorescein, rhodamine 6G, and rhodamine B (Figure~\ref{fig:all_solutes}).
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1\linewidth]{allsolutesspectra.png}
+    \caption{Raw (faint) and smoothed emission spectra (left) across ten concentrations ($0.0001\text{–}0.1\text{ mM}$), and the corresponding integrated fluorescence intensity $F$ as a function of concentration (right), for fluorescein, rhodamine 6G, and rhodamine B, respectively.}
+    \label{fig:all_solutes}
+\end{figure}
+
+
+Linear fits of $F$ versus $c$ over the five lowest concentrations ($0.0001\text{–}0.0025\text{ mM}$) and their corresponding residuals are shown in Figure~\ref{fig:all_solutes_linear_fits}, with goodness-of-fit parameters summarized in Table~\ref{tab:linear_fit_stats}.
+\begin{figure} [H]
+\centering
+\includegraphics[width=1\linewidth]{allsolutesfits.png}
+\caption{Linear fits of integrated fluorescence intensity $F$ versus concentration $c$ over the lowest five concentrations for fluorescein, rhodamine 6G, and rhodamine B (left), alongside their corresponding residual plots (right).}
+\label{fig:all_solutes_linear_fits}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Goodness-of-fit parameters for the linear fits of integrated fluorescence intensity $F$ versus concentration $c$ over the five lowest concentrations.}
+\label{tab:linear_fit_stats}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccc}
+\hline
+\textbf{Parameter} & \textbf{Fluorescein} & \textbf{Rhodamine 6G} & \textbf{Rhodamine B} \\
+\hline
+Slope\ [$\mathrm{a.u.\cdot nm\cdot mM^{-1}}$] & $268 \pm 40$ & $529 \pm 55$ & $283 \pm 18$ \\
+Intercept\ [$\mathrm{a.u.\cdot nm}$] & $-0.084 \pm 0.023$ & $-0.096 \pm 0.024$ & $-0.080 \pm 0.011$ \\
+$\chi^2_{\mathrm{red}}$ & $35$ & $28$ & $6.7$ \\
+$p$-value & $6.4 \times 10^{-23}$ & $3.3 \times 10^{-18}$ & $1.7 \times 10^{-4}$ \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+To describe the integrated fluorescence intensity across the full concentration range, we fitted the phenomenological models introduced in Eq. ~\eqref{eq:s_1},~\eqref{eq:s_2}. Because fluorescein showed no noticeable intensity decline within the measured concentration range, it was fitted with the saturation model $S_1(c) = a(1 - e^{-bc}) + d$, whereas rhodamine 6G and rhodamine B—which exhibited a clear decrease at high concentrations—were fitted with the attenuated model $S_2(c) = a(1 - e^{-bc})e^{-qc} + d$. The resulting fits are shown in Fig.~\ref{fig:full_range_fits}; the corresponding fitted parameters and goodness-of-fit metrics are summarized in Table~\ref{tab:full_range_fits}; and the residual plots are provided in the Appendix (Fig.~\ref{app:full_range_residuals}).
+\begin{figure} [H]
+\centering
+\includegraphics[width=0.75\linewidth]{allsolutesSfits.png}
+\caption{Full-range nonlinear fits of integrated fluorescence intensity ($\mathrm{a.u.\cdot nm}$) versus concentration ($\mathrm{mM}$) for fluorescein using the saturation model $S_1(c)$ (top), and for rhodamine 6G (middle) and rhodamine B (bottom) using the attenuated model $S_2(c)$. Horizontal error bars represent the estimated $3\%$ concentration uncertainty, and vertical error bars represent propagated intensity uncertainties $\sigma_F$ (smaller than the markers for most points).}
+\label{fig:full_range_fits}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Fitted parameters and goodness-of-fit metrics for the full-concentration-range models: $S_1(c) = a(1 - e^{-bc}) + d$ for fluorescein and $S_2(c) = a(1 - e^{-bc})e^{-qc} + d$ for rhodamine 6G and rhodamine B.}
+\label{tab:full_range_fits}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccc}
+\hline
+\textbf{Parameter} & \textbf{Fluorescein} & \textbf{Rhodamine 6G} & \textbf{Rhodamine B} \\
+\hline
+Model & $S_1(c)$ & $S_2(c)$ & $S_2(c)$ \\
+$a\ [\mathrm{a.u.} \cdot \mathrm{nm}]$ & $4.37 \pm 0.11$ & $8.0 \pm 1.5$ & $2.39 \pm 0.28$ \\
+$b\ [\mathrm{mM}^{-1}]$ & $74 \pm 11$ & $83 \pm 21$ & $153 \pm 30$ \\
+$q\ [\mathrm{mM}^{-1}]$ & --- & $15.5 \pm 4.4$ & $14.9 \pm 3.3$ \\
+$d\ [\mathrm{a.u.} \cdot \mathrm{nm}]$ & $-0.101 \pm 0.032$ & $-0.118 \pm 0.027$ & $-0.101 \pm 0.021$ \\
+$\chi^2_{\mathrm{red}}$ & $88$ & $38$ & $28$ \\
+$p$-value & $1.1 \times 10^{-128}$ & $2.6 \times 10^{-46}$ & $1.9 \times 10^{-33}$ \\
+\hline
+\end{tabular}
+}
+\end{table}
+\subsection{Part B}
+
+We analyzed 33 photographs of the beam, including 10 under blue, 10 under green and 9 under white excitation; the excitation color of the remaining four photographs was not assigned. Of the 1320 spatial intervals, 1224 (93\%) were retained. In several photographs the signal first increased near the entrance and then decreased along the container, as seen in Fig.~\ref{fig:partb_profile_new} for a $0.1$ mM fluorescein solution under blue excitation. For this image, the simple exponential fit gave $R^2=0.8508$, compared with $0.9981$ for the logistic entrance correction and $0.9955$ for the EMG. The residuals of the simple exponential fit showed a clear spatial structure that was much smaller for the two entrance-corrected fits.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb_profile_residuals.pdf}
+\caption{(a) Background-subtracted spatial fluorescence signal for $0.1$ mM fluorescein under blue excitation and the three fitted models. Crosses mark excluded intervals; error bars represent within-interval spatial standard-error estimates, not repeated exposures. (b) Corresponding residuals (data minus fit).}
+\label{fig:partb_profile_new}
+\end{figure}
+
+Three images did not yield converged fits for either entrance-corrected model. Among the remaining 30 images, the median $R^2$ was 0.9549 for the simple exponential, 0.9950 for the logistic model and 0.9946 for the EMG. Figure~\ref{fig:partb_aicc_new} compares the AICc values for each image. The logistic model had a lower AICc by more than 2 in 22 images compared with the exponential, while the exponential was preferred in two and six showed no clear preference. Comparing the two five-parameter models, the logistic model was preferred in 16 images, the EMG in one, and neither was clearly preferred in 13.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb_model_comparison.pdf}
+\caption{Paired AICc differences for the 30 images with converged fits. (a) Exponential minus logistic model; (b) logistic minus EMG. Each point represents one photograph; horizontal segments indicate group medians, and the gray band marks $|\Delta\mathrm{AICc}|\leq2$. Positive values favor the second model in each comparison.}
+\label{fig:partb_aicc_new}
+\end{figure}
+Figure~\ref{fig:partb_mu_new} shows the apparent attenuation coefficients for the blue-excitation series, including only fits passing the numerical checks described above. The logistic model gave $\mu=(8.14\pm0.93)\times10^{-3}$ pixel$^{-1}$ at $0.01$ mM and $(24.39\pm1.15)\times10^{-3}$ pixel$^{-1}$ at $0.1$ mM. At $0.1$ mM, the simple exponential gave $(5.67\pm0.93)\times10^{-3}$ pixel$^{-1}$, a substantially smaller value for the same image. At $0.025$ mM, the logistic and EMG models gave $\mu=(9.63\pm0.29)\times10^{-3}$ pixel$^{-1}$ and $(12.98\pm1.98)\times10^{-3}$ pixel$^{-1}$, respectively, with $R^2=0.99973$ and $0.99964$. Across all 33 photographs, 16 simple exponential fits, 17 logistic fits and nine EMG fits passed the numerical checks for $\mu$. In particular, the EMG fit at $0.1$ mM reached a parameter bound, and we did not include its attenuation coefficient in the plot.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb_mu.pdf}
+\caption{Apparent attenuation coefficients versus nominal fluorescein concentration under blue excitation. Only fits passing the numerical checks are shown. Error bars are conditional standard errors from the fits and do not include spatial calibration or concentration uncertainty. Both axes are logarithmic.}
+\label{fig:partb_mu_new}
+\end{figure}
+
+\subsection{Part C}
+Direct measurements of the LED spectrum across the different knob settings confirmed that the excitation intensity $I_0$ varies non-linearly with $n$ (Figure~\ref{fig:green_led_spectra}). Accordingly, we evaluated the integrated fluorescence intensities $F$ as a function of the directly measured LED intensities $I_0$ and fitted a linear model, as shown in Figure~\ref{fig:fluorescense_vs_led} with the fluorescence spectra and residuals. The fit parameters are shown in Table ~\ref{tab:partc_linear_fit}.
+\begin{figure} [H]
+\centering
+\includegraphics[width=1\linewidth]{greenledspectra.png}
+\caption{Raw (faint) and smoothed scattered green LED spectra for seven knob settings $n$ (left), and the resulting integrated relative excitation intensity $I_0$ as a function of $n$ (right).}
+\label{fig:green_led_spectra}
+\end{figure}
+\begin{figure} [H]
+\centering\includegraphics[width=1\linewidth]{flvsled.png}\caption{Raw (faint) and smoothed emission spectra of $0.025\text{ mM}$ rhodamine 6G under green LED excitation across seven knob settings $n$ (left), and the linear fit of integrated fluorescence intensity $F$ versus measured LED intensity $I_0$ with residuals.}
+\label{fig:fluorescense_vs_led}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Linear fit results ($F = a I_0 + b$, fitted via ODR) for integrated fluorescence intensity versus relative LED excitation intensity ($0.025\text{ mM}$ rhodamine 6G under green LED excitation).}
+\label{tab:partc_linear_fit}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lc}
+\hline
+\textbf{Parameter / Metric} & \textbf{Fitted Value} \\
+\hline
+Slope & $7.31 \pm 0.20$ \\
+Intercept \ $[\mathrm{a.u.} \cdot \mathrm{nm}]$ & $7.91 \pm 0.34$ \\
+$\chi^2_{\mathrm{red}}$ & $1.6$ \\
+$p$-value & $0.15$ \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\section{Discussion and Conclusions}
+In Part A, we investigated the concentration dependence of fluorescence for fluorescein, rhodamine 6G, and rhodamine B. Based on the Beer-Lambert law, integrated fluorescence intensity is expected to increase approximately linearly with concentration at low concentrations~\cite{valeur}, so we performed a linear fit on the five lowest concentrations to test this regime.
+
+Across the five lowest concentrations, rhodamine 6G shows the steepest slope, while all three solutes have small negative intercepts, possibly reflecting residual background offset. In all cases, the reduced chi-squared values and corresponding $p$-values are far from ideal.
+Although the residual plots show no clear systematic trend, the large reduced chi-squared values suggest that we may have underestimated the experimental uncertainties. However, we cannot rule out limitations of the linear model.
+
+For each solute and concentration, we obtained $F$ by numerically integrating the measured emission spectrum using the trapezoidal rule, and we calculated its uncertainty as a combination of detector readout noise and baseline-offset uncertainty, as detailed in the Data Analysis Section. We attribute this likely underestimation to unmodeled environmental factors — such as ambient light sources in the room and minor temporal fluctuations in them — and suggest that acquiring multiple measurements per emission spectrum (and completing a full concentration sweep and repeating it in the same order to capture slow environmental drifts, for instance) and taking the mean along with the standard error of the mean would yield more accurate results. The elevated reduced chi-squared values may therefore reflect underestimated uncertainties, omitted systematic effects, or limitations of the linear model.
+
+Extending the analysis to the full concentration range, the phenomenological saturation model $S_1(c)$ successfully captures the behavior of fluorescein (which approaches a plateau without a pronounced drop), whereas the attenuated model $S_2(c)$ accounts for the high-concentration decrease observed in rhodamine 6G and rhodamine B~\cite{kubista,kasparek,weitner}. Notably, the fitted baseline offsets are highly consistent across all three solutes and closely match the intercepts obtained from the low-concentration linear fits, indicating a stable systematic background offset throughout the experiment. The attenuation parameters obtained for the two rhodamine dyes are also comparable; however, as noted in the theoretical background, $q$ is an effective phenomenological parameter that aggregates competing effects—such as primary and secondary inner filter effects, reabsorption, and self-quenching or aggregation—and cannot by itself isolate the dominant mechanism. Although the reduced chi-squared values remain elevated, the residual plots exhibit no obvious systematic trend relative to the model curves. Although the residual plots exhibit no obvious systematic trend, the elevated reduced chi-squared values indicate that the models do not describe the data within the estimated experimental uncertainties.
+
+The emission spectra (Fig.~\ref{fig:all_solutes}) and the peak wavelength plots (Fig.~\ref{app:lambda_max_vs_c}) show a redshift for all three dyes at higher concentrations, while no consistent trend is observed across the four lowest concentrations. This behavior is consistent with preferential reabsorption of shorter-wavelength photons and possible intermolecular interactions. A quantitative comparison with published fluorescein spectra requires knowledge of the solution pH and the uncertainty in peak determination~\cite{sjoback}.In Part B, we found that the apparent attenuation coefficient increased with concentration for the four highest concentrations under blue excitation. This agrees qualitatively with the Beer--Lambert dependence in Eq.~\eqref{eq:absorption_added}~\cite{swinehart}. It does not establish a linear dependence in physical units, since the pixel-to-distance scale was not independently measured for each image. Moreover, the detected fluorescence depends on collection geometry, reabsorption, and excitation absorption~\cite{kimball2020,kubista}.
+
+The entrance correction improved the description of most spatial curves even after accounting for its two additional parameters. Interestingly, the Gaussian-convolved profile~\cite{grushka} did not improve the fit consistently over its logistic approximation. In the $0.1$ mM example, the inferred attenuation differed by about a factor of 4.3 between the exponential and logistic models, although both describe the signal's decreasing part. The model dependence is larger than the quoted conditional fitting errors in this example. Even the two entrance-corrected models gave attenuation coefficients differing by about 35\% at $0.025$ mM despite nearly identical $R^2$ values. Thus, a high $R^2$ alone is not sufficient for extracting a physical absorption coefficient. The logistic factor is useful as an empirical description of the entrance region, but the measurements do not show that Gaussian blurring is its actual origin. A calibrated distance scale, fixed camera settings, and an independent measurement of excitation transmission would help separate these effects.
+
+In Part C, we investigated the dependence of the integrated fluorescence intensity of rhodamine 6G (at a fixed concentration of $c = 0.025\text{ mM}$) on the excitation intensity supplied by the LED lamp, expecting a linear relationship in accordance with Equation (\ref{eq:for_all_c}), ~\cite{valeur}. Figure \ref{fig:green_led_spectra} displays the LED emission spectra at different knob settings ($n$), where a negative offset in the detector readings is clearly visible. This offset is also reflected in the negative integrated LED intensity values obtained for $n = 2$ and $n = 3$, as seen in the scatter plot within the same figure. For the linear fit performed on these data, the goodness-of-fit metrics fall within acceptable ranges, and the residual plot shows a reasonable scatter around zero with no clear systematic trend. Finally, the fit yielded a positive $y$-intercept of $7.91 \pm 0.34\ \mathrm{a.u.} \cdot \mathrm{nm}$, which is consistent with the negative baseline offset in the detector measurements of the excitation intensity (the negative offsets appear only in the LED spectra and not in the fluorescence spectra, shifting the measured $I_0$ values to the left without affecting $F$).
+Taken together, the goodness-of-fit metrics and residual behavior indicate that the measured fluorescence is consistent with a linear dependence on excitation intensity over the investigated range, with the non-zero intercept possibly arising from the systematic baseline offset in the LED measurements.
+There are a number of limitations to the experimental procedure and data analysis which need to be borne in mind when interpreting these results. The uncertainty estimates were derived from fluctuations in the spectral background rather than repeated measurements and did not account for any possible correlation between adjacent spectral points. The fitting procedures handled the baseline contribution differently, which may have affected the final uncertainty and goodness of fit. In Part C, the LED integration window included a background-dominated spectral region. A constant background contribution would affect the fitted intercept without altering the linear dependence, provided that the background remained stable across all excitation settings. Normalization by exposure time was based on the assumption of a linear detector response, which we have not independently confirmed. We have estimated the uncertainty in the sample concentration rather than measured it and have not investigated the sensitivity of the emission peak position to the smoothing procedure. Independent background measurements, repeated concentration sweeps, detector calibration, and consistent uncertainty propagation would have enabled a more robust quantitative comparison with the theoretical predictions. That said, the experimental results reproduce the general qualitative trends expected from fluorescence theory.
+
+
+\appendix
+\section{Entrance-Corrected Model and Additional Results}
+\label{app:additional_results}
+The entrance-corrected model can be motivated by considering the finite spatial response of the imaging system. The ideal fluorescence profile at the entrance of the solution is
+\[
+f_{\rm ideal}(x)
+=a_0 e^{-\mu(x-x_e)}\Theta(x-x_e),
+\]
+where $x_e$ is the entrance position and
+$\Theta$ is the Heaviside step function.
+
+Assuming an effective Gaussian spatial response,
+\[
+g_\sigma(x)=
+\frac{1}{\sqrt{2\pi}\sigma}
+e^{-x^2/(2\sigma^2)},
+\]
+the observed profile is given by the convolution
+\[ f_{\rm obs}(x)=(f_{\rm ideal}*g_\sigma)(x)+B_s.\] Completing the square in the convolution integral yields an exponentially modified Gaussian profile~\cite{grushka}: \begin{align}f_{\rm obs}(x) &=a_0 e^{-\mu z+\mu^2\sigma^2/2}\nonumber\\ &\quad\times\Phi_{\rm N}\left(\frac{z-\mu\sigma^2}{\sigma}\right)+B_s, \end{align} where $z=x-x_e$ and $\Phi_{\rm N}$ denotes the standard normal cumulative distribution function. Motivated by logistic approximations to the normal distribution~\cite{lin1990}, we use \[\Phi_{\rm N}(v) \approx\frac{1}{1+e^{-\alpha v}}. \] 
+Matching the derivatives at $v=0$ gives $\alpha=4/\sqrt{2\pi}$. Defining \begin{align} a_s&=a_0e^{\mu x_e+\mu^2\sigma^2/2},\\ x_0&=x_e+\mu\sigma^2,\\ w&=\sigma/\alpha, \end{align} we recover the entrance corrected model introduced in Eq.~\eqref{eq:spatial_added}: \[f_{\rm obs}(x)\approx\frac{a_s e^{-\mu x}}{1+e^{-(x-x_0)/w}}+B_s. \] The geometry-dependent sensitivity of fluorescence measurements is discussed in Ref.~\cite{kimball2020}. Nevertheless, because we did not independently measure our imaging system's spatial response, we treat the Gaussian response as a modeling assumption. The entrance correction is therefore treated as phenomenological rather than as a calibrated instrumental correction.
+\begin{figure} [H]
+\centering
+\includegraphics[width=1\linewidth]{allfitsresiduals.png}
+\caption{Fit residuals, $F_i - f(c_i)$ ($\mathrm{a.u.\cdot nm}$), versus concentration ($\mathrm{mM}$) for fluorescein ($S_1(c)$ fit, top), rhodamine 6G ($S_2(c)$ fit, middle), and rhodamine B ($S_2(c)$ fit, bottom), with horizontal error bars showing the $3\%$ concentration uncertainty and vertical error bars showing propagated intensity uncertainties $\sigma_F$.}
+\label{app:full_range_residuals}
+\end{figure}
+\begin{figure} [H]
+\centering
+\includegraphics[width=1\linewidth]{lambdamaxvsc.png}
+\caption{Emission peak wavelength $\lambda_{\max}$ ($\mathrm{nm}$) as a function of concentration ($\mathrm{mM}$) for fluorescein under blue LED excitation (top), and for rhodamine 6G (middle) and rhodamine B (bottom) under green LED excitation, showing a clear redshift at higher concentrations across all three dyes. $c=10^{-4} \ \text{mM}$ was omitted due to difficulty in identifying the peak.}
+\label{app:lambda_max_vs_c}
+\end{figure}
+
+\begin{thebibliography}{99}
+\bibitem{lakowicz} J. R. Lakowicz, \textit{Principles of Fluorescence Spectroscopy}, 3rd ed. (Springer, 2006), \href{https://doi.org/10.1007/978-0-387-46312-4}{doi:10.1007/978-0-387-46312-4}.
+\bibitem{valeur} B. Valeur and M. N. Berberan-Santos, \textit{Molecular Fluorescence: Principles and Applications}, 2nd ed. (Wiley-VCH, 2012), \href{https://doi.org/10.1002/9783527650002}{doi:10.1002/9783527650002}.
+\bibitem{grimm} J. B. Grimm and L. D. Lavis, Nat. Methods \textbf{19}, 149 (2022), \href{https://doi.org/10.1038/s41592-021-01338-6}{doi:10.1038/s41592-021-01338-6}.
+\bibitem{swinehart} D. F. Swinehart, J. Chem. Educ. \textbf{39}, 333 (1962), \href{https://doi.org/10.1021/ed039p333}{doi:10.1021/ed039p333}.
+\bibitem{kubista} M. Kubista, R. Sj\"oback, S. Eriksson, and B. Albinsson, Analyst \textbf{119}, 417 (1994), \href{https://doi.org/10.1039/AN9941900417}{doi:10.1039/AN9941900417}.
+\bibitem{kasparek} A. Kasparek and B. Smyk, Spectrochim. Acta A \textbf{198}, 297 (2018), \href{https://doi.org/10.1016/j.saa.2018.03.027}{doi:10.1016/j.saa.2018.03.027}.
+\bibitem{weitner} T. Weitner, T. Friganovi\'c, and D. \v{S}aki\'c, Anal. Chem. \textbf{94}, 7107 (2022), \href{https://doi.org/10.1021/acs.analchem.2c01031}{doi:10.1021/acs.analchem.2c01031}.
+\bibitem{magde} D. Magde, R. Wong, and P. G. Seybold, Photochem. Photobiol. \textbf{75}, 327 (2002).
+\bibitem{sjoback} R. Sj\"oback, J. Nygren, and M. Kubista, Spectrochim. Acta A \textbf{51}, L7 (1995), \href{https://doi.org/10.1016/0584-8539(95)01421-P}{doi:10.1016/0584-8539(95)01421-P}.
+\bibitem{brouwer} A. M. Brouwer, Pure Appl. Chem. \textbf{83}, 2213 (2011), \href{https://doi.org/10.1351/PAC-REP-10-09-31}{doi:10.1351/PAC-REP-10-09-31}.
+\bibitem{taylor} J. R. Taylor, \textit{An Introduction to Error Analysis}, 2nd ed. (University Science Books, 1997).
+
+\bibitem{kimball2020}
+J. Kimball et al.,
+\textit{On the origin and correction for inner filter effects in fluorescence Part I: primary inner filter effect---the proper approach for sample absorbance correction}, Methods Appl. Fluoresc. \textbf{8}, 033002 (2020),
+\href{https://doi.org/10.1088/2050-6120/ab947c}
+{doi:10.1088/2050-6120/ab947c}.
+
+\bibitem{grushka}
+E. Grushka,
+\textit{Characterization of exponentially
+modified Gaussian peaks in chromatography},
+Anal. Chem. \textbf{44}, 1733--1738 (1972),
+\href{https://doi.org/10.1021/ac60319a011}
+{doi:10.1021/ac60319a011}.
+
+\bibitem{lin1990}
+J.-T. Lin,
+\textit{A Simpler Logistic Approximation to the
+Normal Tail Probability and its Inverse},
+J. R. Stat. Soc. Ser. C
+\textbf{39}, 255--257 (1990),
+\href{https://doi.org/10.2307/2347764}
+{doi:10.2307/2347764}.
+\end{thebibliography}
+\end{document}
